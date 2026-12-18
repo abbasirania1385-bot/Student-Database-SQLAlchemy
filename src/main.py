@@ -126,3 +126,69 @@ test = session.query(Student).filter_by(id=2).first()
 
 # Print result (None means student was deleted)
 print(test)
+
+# --------------------------------
+# READ TEST: Display all students
+# --------------------------------
+
+students = session.query(Student).all()
+
+for item in students:
+    print(item.id, item.name, item.score)
+
+
+# --------------------------------
+# CREATE TEST: Add a new student
+# --------------------------------
+
+# Check if Hassan already exists
+student = session.query(Student).filter_by(name='Hassan').first()
+
+if student == None:
+    obj = Student(name='Hassan', score=18.5)
+
+    session.add(obj)
+    session.commit()
+
+    print("Student added successfully!")
+
+
+# --------------------------------
+# UPDATE TEST: Update student score
+# --------------------------------
+
+# Find Hassan
+student = session.query(Student).filter_by(name='Hassan').first()
+
+if student != None:
+    student.score = 20
+    session.commit()
+
+    print("Student updated successfully!")
+else:
+    print("Student not found!")
+
+
+# --------------------------------
+# DELETE TEST: Delete a student
+# --------------------------------
+
+# Find Hassan
+student = session.query(Student).filter_by(name='Hassan').first()
+
+if student != None:
+    session.delete(student)
+    session.commit()
+
+    print("Student deleted successfully!")
+else:
+    print("Student not found!")
+
+
+# --------------------------------
+# VERIFY DELETE: Check if student exists
+# --------------------------------
+
+test = session.query(Student).filter_by(name='Hassan').first()
+
+print("Delete test result:", test)
